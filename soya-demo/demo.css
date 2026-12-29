@@ -1,0 +1,7 @@
+/* 체험판 알림 띠 — 화면 맨 위에 붙어 다닌다 */
+.demo-bar { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; padding: 8px 12px; padding-top: calc(8px + env(safe-area-inset-top)); background: var(--red); color: var(--card); font-size: 13px; line-height: 1.5; border-bottom: 2px solid var(--ink); }
+.demo-bar p { margin: 0; flex: 1 1 240px; max-width: 760px; }
+.demo-bar b { font-size: 14px; }
+.demo-bar small { display: block; font-size: 12px; opacity: 0.92; }
+.demo-bar button { flex: none; min-height: 36px; padding: 4px 12px; font: inherit; font-weight: 700; color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 8px; cursor: pointer; }
+.demo-bar button:active { transform: translateY(1px); }

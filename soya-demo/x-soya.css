@@ -1,0 +1,135 @@
+/* 소야 가게 명부(x-soya.js · 공개 조회 화면 soya.html). 색·글꼴은 style.css 의 변수만 쓴다. */
+
+/* 찾기 */
+.soya-find { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.soya-sug { display: grid; gap: 4px; margin-top: 6px; padding: 6px; background: var(--card); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--line); }
+.soya-sug[hidden] { display: none; }
+.soya-sug a, .soya-sug button { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; width: 100%; min-height: 42px; padding: 8px 10px; font: inherit; font-weight: 700; text-align: left; color: var(--ink); background: transparent; border: 0; border-radius: 8px; text-decoration: none; cursor: pointer; }
+.soya-sug a:hover, .soya-sug button:hover, .soya-sug a:focus-visible, .soya-sug button:focus-visible { background: var(--shade); }
+.soya-sug small { font-size: 12px; font-weight: 600; color: var(--soft); }
+.soya-sug span { display: block; padding: 8px 10px; font-size: 13px; color: var(--soft); }
+.soya-sug-go li:last-child a { font-weight: 600; color: var(--link); border-top: 2px dashed var(--line); border-radius: 0 0 8px 8px; }
+.soya-server { margin-top: 12px; }
+.soya-kinds { margin-bottom: 12px; }
+.soya-kinds span { min-height: 44px; }
+.soya-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.soya-acts .btn { flex: 1 1 140px; }
+.soya-label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 800; line-height: 1.5; }
+.soya-label small, .soya-me small, .soya-form label small { font-weight: 600; color: var(--soft); }
+
+/* 알림 띠 */
+.soya-flash { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; padding: 10px 12px; font-weight: 700; background: var(--card); border: 2px solid var(--ok); border-left-width: 8px; border-radius: 4px 12px 12px 4px; }
+.soya-flash[hidden] { display: none; }
+.soya-flash-err { border-color: var(--red); color: var(--red); }
+
+/* 물건·가게 줄 */
+.soya-rows { display: grid; gap: 8px; margin-top: 10px; }
+.soya-row { background: var(--card); border: 2px solid var(--line); border-left: 8px solid var(--sky); border-radius: 4px 12px 12px 4px; }
+.soya-row-main { display: flex; gap: 10px; padding: 10px 12px 4px; color: var(--ink); text-decoration: none; }
+.soya-no { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-top: 2px; font: 700 14px/1 var(--mono); color: var(--card); background: var(--ink); border-radius: 50%; }
+.soya-rows-plain .soya-no { display: none; }
+.soya-row-body { display: block; min-width: 0; flex: 1; }
+.soya-row-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.soya-price { font: 700 20px/1.3 var(--serif); font-variant-numeric: tabular-nums; }
+.soya-qty { font-size: 13px; font-weight: 700; color: var(--soft); }
+.soya-ko { font-size: 12px; color: var(--soft); }
+.soya-row-name { display: block; font-weight: 700; line-height: 1.45; }
+.soya-row-where { display: block; font-size: 13px; line-height: 1.55; color: var(--soft); }
+.soya-row-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 2px 12px 8px 50px; font-size: 13px; }
+.soya-rows-plain .soya-row-foot { padding-left: 12px; }
+.soya-row-foot a { display: inline-block; padding: 4px 0; font-weight: 600; }
+.soya-chip-sell { background: var(--honey); }
+.soya-chip-buy { background: var(--sky); }
+.soya-seen { font-weight: 700; color: var(--ok); }
+.soya-seen.soya-f1 { color: var(--soft); }
+.soya-seen.soya-f2 { color: var(--red); }
+/* 오래 확인되지 않은 것은 흐리게 */
+.soya-row.soya-f1 .soya-row-main { opacity: .72; }
+.soya-row.soya-f2 .soya-row-main { opacity: .5; }
+.soya-row.soya-f2 { border-style: dashed; border-left-style: solid; }
+
+/* 가게 상세 */
+.soya-seenbox { display: grid; gap: 6px; margin-bottom: 12px; padding: 12px 14px; background: var(--card); border: 2px solid var(--ink); border-left: 8px solid var(--ok); border-radius: 4px 12px 12px 4px; box-shadow: 3px 3px 0 var(--line); }
+.soya-seenbox.soya-f1 { border-left-color: var(--honey); }
+.soya-seenbox.soya-f2 { border-left-color: var(--red); }
+.soya-seenbox small { font-size: 12px; color: var(--soft); }
+.soya-seenbox .btn { justify-self: start; }
+.soya-memo { margin-bottom: 10px; padding: 8px 12px; background: var(--card); border: 2px dashed var(--line); border-radius: 10px; }
+.soya-memo b { margin-right: 6px; font-size: 13px; color: var(--soft); }
+.soya-gone { margin-bottom: 12px; color: var(--red); border-color: var(--red); }
+.soya-goods { display: grid; gap: 6px; }
+.soya-g { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 10px; padding: 8px 12px; background: var(--card); border: 2px solid var(--line); border-radius: 10px; }
+.soya-g-main { min-width: 0; }
+.soya-g-main a { font-weight: 700; }
+.soya-g-sub { display: block; font-size: 12px; color: var(--soft); }
+.soya-g .soya-price { text-align: right; }
+.soya-g .soya-ko { grid-column: 1 / -1; text-align: right; }
+.soya-g-acts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.soya-gedit { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 2px dashed var(--line); }
+.soya-gedit .hint { grid-column: 1 / -1; }
+.soya-add form { display: grid; gap: 10px; padding: 10px 0 4px; }
+.soya-me { margin-top: 18px; }
+.soya-hist { display: grid; gap: 6px; }
+.soya-h { display: grid; gap: 2px; padding: 8px 12px; background: var(--card); border: 2px solid var(--line); border-radius: 10px; }
+.soya-h-what { font-weight: 700; line-height: 1.5; }
+.soya-h-who { font-size: 12px; color: var(--soft); }
+.soya-h .pick { justify-self: start; margin-top: 4px; }
+.soya-h-undone .soya-h-what { text-decoration: line-through; color: var(--soft); }
+
+/* 등록 칸 */
+.soya-form { display: grid; gap: 16px; }
+.soya-grow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; min-width: 0; margin: 0 0 10px; padding: 10px; border: 2px dashed var(--line); border-radius: 12px; }
+.soya-grow .soya-g-kind, .soya-grow .soya-g-item, .soya-grow .hint { grid-column: 1 / -1; }
+.soya-grow .soya-g-rm { grid-column: 1 / -1; justify-self: end; }
+.soya-g-read:empty { display: none; }
+.soya-submit { width: 100%; min-height: 52px; }
+
+/* 지도 그림 위 핀 */
+.soya-map { position: relative; height: min(64vh, 340px); margin: 8px 0; overflow: hidden; background: var(--shade); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--line); }
+.soya-map-pick { height: min(70vh, 400px); }
+.soya-map-wait { margin: 8px 0; }
+.soya-svg { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; stroke: none; }
+.soya-map-pick .soya-svg { cursor: crosshair; }
+.soya-svg:active { cursor: grabbing; }
+.soya-svg:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+.soya-edge { fill: none; stroke: var(--ink); stroke-width: 2; }
+.soya-pin path { fill: var(--red); stroke: var(--card); stroke-width: 1.6; }
+.soya-pin-dot { fill: var(--card); stroke: none; }
+.soya-pin-no { fill: var(--card); stroke: none; font: 700 10px var(--mono); text-anchor: middle; }
+.soya-pin-lb { fill: var(--ink); stroke: var(--card); stroke-width: 3; paint-order: stroke; font: 700 12px var(--sans); }
+.soya-pin-mark path { fill: var(--ok); }
+.soya-aim { position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; color: var(--ink); opacity: .45; pointer-events: none; }
+.soya-ctl { position: absolute; right: 8px; top: 8px; display: grid; gap: 6px; }
+.soya-ctl button { width: 44px; height: 44px; padding: 0; font: 700 20px/1 var(--sans); color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 10px; box-shadow: 2px 2px 0 var(--line); cursor: pointer; touch-action: manipulation; }
+.soya-ctl button[data-zoom="fit"] { font-size: 13px; }
+.soya-ctl button:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--line); }
+.soya-mapchips { margin-bottom: 0; }
+.soya-mapcap { margin-top: 8px; font-weight: 700; }
+
+/* 시세 흐름 */
+.soya-chart { margin: 0; padding: 10px 12px; background: var(--card); border: 2px solid var(--line); border-radius: 12px; }
+.soya-chart svg { display: block; width: 100%; height: auto; stroke: none; }
+.soya-axis { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+.soya-line { fill: none; stroke-width: 2; }
+.soya-line-sell { stroke: var(--red); }
+.soya-line-buy { stroke: var(--blue); stroke-dasharray: 5 4; }
+.soya-dot { stroke: var(--card); stroke-width: 1.5; }
+.soya-dot-sell { fill: var(--red); }
+.soya-dot-buy { fill: var(--blue); }
+.soya-chart figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin-top: 6px; font-size: 12px; color: var(--soft); }
+.soya-chart figcaption b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.soya-plist { margin-top: 10px; }
+.soya-dotkey { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+.soya-dotkey-buy { background: var(--blue); }
+
+/* 공개 조회 화면(soya.html): 아래 갈피 줄이 없으므로 바닥 여백을 줄인다 */
+.soya-public { padding-bottom: env(safe-area-inset-bottom); }
+.soya-public .wordmark { cursor: default; }
+
+@media (min-width: 700px) {
+  .soya-map { height: 440px; }
+  .soya-map-pick { height: 520px; }
+  .soya-grow { grid-template-columns: 110px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .soya-grow .soya-g-kind, .soya-grow .soya-g-item { grid-column: auto; }
+}
+.soya-svg image { image-rendering: pixelated; pointer-events: none; }
