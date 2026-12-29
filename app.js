@@ -12,6 +12,7 @@
     { id: 'coupon-daily', name: '쿠폰·오늘 할 일', desc: '쿠폰, 일일·주간 숙제, 이벤트', icon: '<path d="M4 11a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v2.500a2.500 2.500 0 0 0 0 5V21a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2.500a2.500 2.500 0 0 0 0-5z"/><path d="M19 9v14" stroke-dasharray="2 3"/><path d="M9 16h5"/>' },
     { id: 'quest', name: '퀘스트', desc: '퀘스트 공략', icon: '<path d="M9 6h14a3 3 0 0 1 3 3v2h-5"/><path d="M21 9v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3v-2h12v2a3 3 0 0 0 1 2.200"/><path d="M9 6a3 3 0 0 0-3 3v12"/><path d="M11 12h6M11 16h6"/>' },
     { id: 'world', name: '아이템·사냥터·던전', desc: '아이템, 사냥터, 던전, 생활', icon: '<path d="M4 8l8-3 8 3 8-3v19l-8 3-8-3-8 3z"/><path d="M12 5v19M20 8v19"/>' },
+    { id: 'future', name: '미래시', desc: '선행 서버에서 먼저 나온 것 (국내 미확정)', icon: '<circle cx="16" cy="16" r="10"/><path d="M16 9v7l5 3"/>' },
   ];
   const CAT = Object.fromEntries(CATS.map((c) => [c.id, c]));
   const GRADE = {
