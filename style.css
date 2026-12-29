@@ -40,6 +40,7 @@
 .cat-quest { --tab: var(--lilac); }
 .cat-world { --tab: var(--sky); }
 .cat-future { --tab: #b9b3e6; }
+.cat-magazine { --tab: #f0a8a0; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
