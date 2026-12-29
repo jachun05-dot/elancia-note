@@ -130,6 +130,7 @@
       <ul class="tools">
         <li><a class="tool" href="#/coupons"><b>쿠폰함</b><span>코드 복사, 쓴 것 표시</span></a></li>
         <li><a class="tool" href="#/daily"><b>오늘 할 일</b><span>날마다 새로 채우는 체크 목록</span></a></li>
+        <li class="tool-wide"><a class="tool tool-calc" href="#/calc"><b>계산기</b><span>강화 · 소환 · 스킬북 제작, 공식 확률표로 셈하기</span></a></li>
       </ul>
       <h2 class="sec">직업별 바로가기</h2>
       ${classes.length ? `<ul class="jobs">${classes.map((a) => `<li><a href="${artHref(a)}">${esc(a.title)}</a></li>`).join('')}</ul>` : emptyNote('직업 글이 아직 없습니다.')}
@@ -358,6 +359,7 @@
     else if (seg[0] === 'a' && seg.length >= 3) { viewArticle(seg.slice(1).join('/')); setNav(''); }
     else if (seg[0] === 'coupons') { viewCoupons(); setNav('coupons'); }
     else if (seg[0] === 'daily') { viewDaily(); setNav('daily'); }
+    else if (seg[0] === 'calc') { if (!window.EwCalcView.open(app, seg, crumb)) viewMissing(); setNav(''); }   // 계산기(calc-view.js)
     else { viewMissing(); setNav(''); }
     if (isSample && !document.getElementById('sample')) app.insertAdjacentHTML('afterbegin', '<p id="sample" class="sample">견본 자료로 만든 화면입니다. 실제 공략이 아닙니다.</p>');
     if (rebuilt) window.scrollTo(0, 0);
